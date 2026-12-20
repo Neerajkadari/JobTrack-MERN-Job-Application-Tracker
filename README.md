@@ -4,8 +4,8 @@ A small job application tracker: sign up, add the jobs you applied to, move them
 
 MERN: **MongoDB** for storage, **Express** for the API, **React** for the front end, **Node** to run it. Login is a JWT; every application belongs to one account and nobody else can see it.
 
-- Live: **https://jobtrack-6ts4.onrender.com** (sign in with the demo account below, or create your own)
-- API health: `https://jobtrack-6ts4.onrender.com/api/health`
+- Live: **https://jobtrack-hu81.onrender.com** (sign in with the demo account below, or create your own)
+- API health: `https://jobtrack-hu81.onrender.com/api/health`
 - Demo login: `demo@jobtrack.demo` / `Demo1234`
 
 ## What it does
