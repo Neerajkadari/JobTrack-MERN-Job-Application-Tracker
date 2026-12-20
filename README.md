@@ -64,6 +64,8 @@ npm run build
 NODE_ENV=production npm start             # http://localhost:8080
 ```
 
+`npm run build` installs both folders with `--include=dev`, so it works even when `NODE_ENV=production` is already set (Render sets it during the build, and plain `npm install` would then skip Vite).
+
 ## Tests
 
 ```bash
