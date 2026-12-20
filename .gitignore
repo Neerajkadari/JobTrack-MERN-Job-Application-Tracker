@@ -1,0 +1,21 @@
+# Dependencies are reinstalled by npm install in each folder
+node_modules/
+
+# Real environment files hold secrets; only .env.example is committed
+.env
+server/.env
+client/.env
+
+# Build output produced by npm run build
+client/dist/
+
+# Local database files
+server/.data/
+
+# Test output
+test-results/
+coverage/
+
+# Editor and OS noise
+.DS_Store
+.vscode/

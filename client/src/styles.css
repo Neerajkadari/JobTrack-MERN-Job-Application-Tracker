@@ -1,0 +1,224 @@
+/**
+ * styles.css
+ * -----------------------------------------------------------------------------
+ * Purpose: one plain stylesheet for the whole app. No CSS framework, so every
+ * rule here is something you can point at and explain.
+ */
+
+:root {
+  --navy: #1b2a41;
+  --teal: #0f766e;
+  --teal-light: #ccfbf1;
+  --slate: #475569;
+  --line: #e2e8f0;
+  --bg: #f6f8fb;
+  --white: #ffffff;
+  --red: #b91c1c;
+  --amber: #b45309;
+  --green: #15803d;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+p { margin: 0.25rem 0; }
+a { color: var(--teal); }
+
+.muted { color: var(--slate); }
+.small { font-size: 0.85rem; }
+.strong { font-weight: 600; }
+.nowrap { white-space: nowrap; }
+.right { text-align: right; }
+
+.centered {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+/* ---- Cards and forms ---- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.auth-card { width: 100%; max-width: 26rem; }
+.auth-card label { margin-top: 0.9rem; }
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 0.25rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--navy);
+  background: var(--white);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+
+.form { margin-bottom: 1.25rem; }
+.form .grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  margin-bottom: 0.9rem;
+}
+.actions { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.hint { font-size: 0.8rem; color: var(--slate); }
+.field-error { font-size: 0.8rem; color: var(--red); margin-top: 0.2rem; }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-block;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: #eef2f7; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn-primary { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.btn-primary:hover { background: #0b5d56; }
+.btn-small { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+.btn-danger { color: var(--red); border-color: #fecaca; }
+.btn-danger:hover { background: #fef2f2; }
+
+/* ---- Messages ---- */
+.alert {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--red);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+.notice {
+  background: var(--teal-light);
+  border: 1px solid #99f6e4;
+  color: #115e59;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ---- Page frame ---- */
+.page { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.topbar-actions { display: flex; gap: 0.6rem; }
+
+/* ---- Summary boxes ---- */
+.summary {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  margin-bottom: 1.25rem;
+}
+.summary-card {
+  text-align: left;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  font: inherit;
+}
+.summary-card:hover { border-color: #cbd5e1; }
+.summary-card.active { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-light); }
+.summary-count { display: block; font-size: 1.6rem; font-weight: 700; }
+.summary-label { display: block; font-size: 0.8rem; color: var(--slate); }
+
+/* ---- Filters ---- */
+.filters {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 2fr 1fr;
+  margin-bottom: 1rem;
+}
+
+/* ---- Table ---- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--slate);
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+td { padding: 0.7rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.notes { max-width: 18rem; color: var(--slate); }
+
+/* The row keeps a small select so a status change is one click. */
+.status-select {
+  width: auto;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.8rem;
+  margin-right: 0.4rem;
+}
+
+/* ---- Status labels ---- */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.badge-applied { background: #e0e7ff; color: #3730a3; }
+.badge-interview { background: #fef3c7; color: var(--amber); }
+.badge-offer { background: #dcfce7; color: var(--green); }
+.badge-rejected { background: #fee2e2; color: var(--red); }
+.badge-withdrawn { background: #e2e8f0; color: var(--slate); }
+
+.empty { text-align: center; padding: 2rem 1rem; }
+.demo { margin-top: 0.5rem; }
+
+@media (max-width: 640px) {
+  .filters { grid-template-columns: 1fr; }
+  .topbar-actions { width: 100%; }
+  .topbar-actions .btn { flex: 1; }
+}
